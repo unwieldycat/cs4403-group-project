@@ -3,9 +3,10 @@
 	"version": "1.0.0",
 	"description": "",
 	"main": "index.js",
+	"type": "module",
 	"scripts": {
 		"build": "tsc",
-		"start": "node dist/main.js",
+		"start": "pnpm build && node dist/main.js",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"keywords": [],
@@ -13,6 +14,7 @@
 	"license": "UNLICENCED",
 	"packageManager": "pnpm@10.33.0",
 	"dependencies": {
+		"@types/express": "^5.0.6",
 		"express": "^5.3.0"
 	},
 	"devDependencies": {
