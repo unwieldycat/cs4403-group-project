@@ -7,11 +7,17 @@ app.get("/", (req, res) => {
 	res.send("Hello World!");
 });
 
-app.get("/getMedia/:filePath", (req, res) => {
-	const filePath = req.params.filePath;
-	console.log(filePath);
+// /getMedia?filePath=/hello/i/am/some/file/path
+app.get("/getMedia", (req, res) => {
+	const filePath = req.query.filePath;
+
+	if (!filePath) {
+		res.send("You need to specify a filePath");
+		return;
+	}
+
 	// TODO: Get file from file system
-	res.send("Ok");
+	res.send("you wanted to get " + filePath);
 });
 
 app.listen(port, () => {
