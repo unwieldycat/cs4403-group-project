@@ -1,22 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Home</title>
-	<link rel="script" href="../../src/main.ts">
-</head>
-<body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Home</title>
+		<link rel="stylesheet" href="./home.css" />
+	</head>
+	<body>
+		<h1>My photo gallery</h1>
 
-    <h1>My photo gallery</h1>
-
-    <div>
-        <h2>Pictures!!!</h2>
-        <!-- TODO: make sure that these links take you somewhere-->
-        <a href="localhost:3000/getMedia?=">Blank Slate </a>
-        <a href="localhost:3000/getMedia?=hi.png"> Hi</a>
-        <a href="localhost:3000/getMedia?=joy-and-bliss.jpg"> Cows and Dolphins :) </a>
-        <a href="localhost:3000/getMedia?=Patrick_in_stop-motion.webp"> Patrick Star</a>
-    </div>
-</body>
+		<div>
+			<h2>Pictures!!!</h2>
+			<img href="http://localhost:3000/getMedia?fileName=hi.png" />
+			<img
+				href="localhost:3000/getMedia?=joy-and-bliss.jpg"
+				alt="Cows and Dolphins :)"
+			/>
+			<img
+				href="localhost:3000/getMedia?=Patrick_in_stop-motion.webp"
+				alt="Patrick Star"
+			/>
+		</div>
+	</body>
 </html>
