@@ -1,6 +1,7 @@
 import express from "express";
 import fs from "node:fs/promises";
 import path from "node:path";
+import mime from "mime-types";
 
 const app = express();
 const port = 3000;
@@ -19,6 +20,15 @@ app.get("/getMedia", async (req, res) => {
 
 	const pathToFile = path.join("files/media", fileName);
 	const fileData = await fs.readFile(pathToFile, { encoding: "utf-8" });
+	const mimeType = mime.lookup(pathToFile);
+
+	console.log("sending: ", pathToFile, " ", mimeType);
+
+	if (mimeType) {
+		res.setHeader("Content-Type", mimeType);
+	} else {
+		res.setHeader("Content-Type", "text/plain");
+	}
 
 	res.send(fileData);
 });
