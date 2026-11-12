@@ -19,7 +19,7 @@ app.get("/getMedia", async (req, res) => {
 	}
 
 	const pathToFile = path.join("files/media", fileName);
-	const fileData = await fs.readFile(pathToFile, { encoding: "utf-8" });
+	const fileData = await fs.readFile(pathToFile);
 	const mimeType = mime.lookup(pathToFile);
 
 	console.log("sending: ", pathToFile, " ", mimeType);
