@@ -8,7 +8,7 @@
 		"module": "nodenext",
 		"target": "esnext",
 		"lib": ["esnext"],
-		"types": ["node", "express"],
+		"types": ["node", "express", "mime-types"],
 
 		// Other Outputs
 		"sourceMap": true,
