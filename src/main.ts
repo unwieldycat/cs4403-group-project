@@ -9,14 +9,11 @@ app.get("/", (req, res) => {
 	res.send("Hello World!");
 });
 
-// GET getFile/path/to/file
-
-// /getMedia?fileName=/hello/i/am/some/file/path
 app.get("/getMedia", async (req, res) => {
 	const fileName = req.query.fileName;
 
 	if (!fileName || typeof fileName != "string") {
-		res.send("You need to specify a valid filePath");
+		res.send("You need to specify a valid fileName");
 		return;
 	}
 
