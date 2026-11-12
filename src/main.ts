@@ -1,24 +1,26 @@
 import express from "express";
-import path from "path";
+import fs from "node:fs/promises";
+import path from "node:path";
 
 const app = express();
 const port = 3000;
-const projectRoot = path.resolve(import.meta.dirname, "../");
-const mediaDir = path.join(projectRoot, "/media")
 
 app.get("/", (req, res) => {
 	res.send("Hello World!");
 });
 
-// exploit filePath needs to be URL encoded: use %2F instead of /
-// otherwise browser will try to compress URL which ruins path traversal
-// http://localhost:3000/getMedia/%2F..%2Fsecret%2Fmedia%2FPatrick_in_stop-motion.webp
-app.get("/getMedia/:filePath", (req, res) => {
-	const filePath = req.params.filePath;
-	console.log(filePath)
-	const fullFilePath = path.join(mediaDir, filePath)
-	console.log(fullFilePath);
-	res.sendFile(fullFilePath)
+app.get("/getMedia", async (req, res) => {
+	const fileName = req.query.fileName;
+
+	if (!fileName || typeof fileName != "string") {
+		res.send("You need to specify a valid fileName");
+		return;
+	}
+
+	const pathToFile = path.join("files/media", fileName);
+	const fileData = await fs.readFile(pathToFile, { encoding: "utf-8" });
+
+	res.send(fileData);
 });
 
 app.listen(port, () => {
