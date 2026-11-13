@@ -24,19 +24,46 @@
 			}
 
 			.image-container {
-				width: 400px;
-				height: 400px;
+				position: relative;
+				width: 300px;
+				height: 300px;
 				border: 1px solid white;
 				overflow: hidden;
 				text-align: center;
 				display: flex;
 				justify-content: center;
 				align-items: center;
+				transition: transform 0.2s ease;
+				z-index: 99;
+			}
+
+			.images-container:has(.image-container:hover)
+				.image-container:not(:hover) {
+				opacity: 0.5;
+			}
+
+			.image-container:hover {
+				z-index: 100;
+				transform: scale(1.05);
 			}
 
 			.image-container img {
 				width: auto;
 				height: 100%;
+			}
+
+			.image-container span {
+				display: none;
+			}
+
+			.image-container:hover span {
+				display: inline;
+				font-size: 18px;
+				color: black;
+				background-color: white;
+				position: absolute;
+				left: 0;
+				bottom: 0;
 			}
 		</style>
 		<script>
@@ -56,6 +83,7 @@
 						href="http://localhost:3000/getMedia?fileName=${fileName}"
 					>
 						<img src="http://localhost:3000/getMedia?fileName=${fileName}" />
+						<span class="image-name">${fileName}</span>
 					</a>`;
 				}
 			})();
