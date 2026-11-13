@@ -10,6 +10,7 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(import.meta.dirname, "../files/pages/home.html")); 
 });
 
+// Path traversal to .env: http://localhost:3000/getMedia?fileName=../../.env
 app.get("/getMedia", async (req, res) => {
 	const fileName = req.query.fileName;
 
