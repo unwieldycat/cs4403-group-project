@@ -39,35 +39,31 @@
 				height: 100%;
 			}
 		</style>
+		<script>
+			(async () => {
+				const fileNamesResponse = await fetch(
+					"http://localhost:3000/listMedia",
+				);
+
+				const fileNames = await fileNamesResponse.json();
+
+				const imagesContainer =
+					document.querySelector("#images-container");
+
+				for (const fileName of fileNames) {
+					imagesContainer.innerHTML += `<a
+						class="image-container"
+						href="http://localhost:3000/getMedia?fileName=${fileName}"
+					>
+						<img src="http://localhost:3000/getMedia?fileName=${fileName}" />
+					</a>`;
+				}
+			})();
+		</script>
 	</head>
 	<body>
 		<h1>My photo gallery</h1>
 
-		<div class="images-container">
-			<a
-				class="image-container"
-				href="http://localhost:3000/getMedia?fileName=hi.png"
-			>
-				<img src="http://localhost:3000/getMedia?fileName=hi.png" />
-			</a>
-			<a
-				class="image-container"
-				href="http://localhost:3000/getMedia?fileName=joy-and-bliss.jpg"
-			>
-				<img
-					src="http://localhost:3000/getMedia?fileName=joy-and-bliss.jpg"
-					alt="Cows and Dolphins :)"
-				/>
-			</a>
-			<a
-				class="image-container"
-				href="http://localhost:3000/getMedia?fileName=Patrick_in_stop-motion.webp"
-			>
-				<img
-					src="http://localhost:3000/getMedia?fileName=Patrick_in_stop-motion.webp"
-					alt="Patrick Star"
-				/>
-			</a>
-		</div>
+		<div id="images-container" class="images-container"></div>
 	</body>
 </html>
