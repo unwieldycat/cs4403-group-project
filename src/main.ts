@@ -7,7 +7,7 @@ const app = express();
 const port = 3000;
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(import.meta.dirname, "../files/pages/home.html")); 
+	res.sendFile(path.join(import.meta.dirname, "../files/pages/home.html"));
 });
 
 // Path traversal to .env: http://localhost:3000/getMedia?fileName=../../.env
@@ -35,5 +35,5 @@ app.get("/getMedia", async (req, res) => {
 });
 
 app.listen(port, () => {
-	console.log(`Listening on https://localhost:${port}/`);
+	console.log(`Listening on http://localhost:${port}/`);
 });

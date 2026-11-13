@@ -4,26 +4,70 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Home</title>
-		<link rel="stylesheet" href="./home.css" />
+		<style>
+			body {
+				line-height: 1.5;
+				font-family: "Times New Roman", Times, serif;
+				background-color: black;
+				color: white;
+				text-align: center;
+			}
+
+			.images-container {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: center;
+				height: auto;
+				gap: 8px;
+				width: 100%;
+			}
+
+			.image-container {
+				width: 400px;
+				height: 400px;
+				border: 1px solid white;
+				overflow: hidden;
+				text-align: center;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.image-container img {
+				width: auto;
+				height: 100%;
+			}
+		</style>
 	</head>
 	<body>
 		<h1>My photo gallery</h1>
 
-		<div>
-			<h2>Pictures!!!</h2>
-			<img src="http://localhost:3000/getMedia?fileName=hi.png" /><br>
-			<img
-				src="http://localhost:3000/getMedia?fileName=joy-and-bliss.jpg"
-				alt="Cows and Dolphins :)"
-			/><br>
-			<img
-				src="http://localhost:3000/getMedia?fileName=Patrick_in_stop-motion.webp"
-				alt="Patrick Star"
-			/><br>
-			<img
-				src="http://localhost:3000/getMedia?fileName=scared-hamster.jpg"
-				alt="Scared Hamster"
-			/><br>
+		<div class="images-container">
+			<a
+				class="image-container"
+				href="http://localhost:3000/getMedia?fileName=hi.png"
+			>
+				<img src="http://localhost:3000/getMedia?fileName=hi.png" />
+			</a>
+			<a
+				class="image-container"
+				href="http://localhost:3000/getMedia?fileName=joy-and-bliss.jpg"
+			>
+				<img
+					src="http://localhost:3000/getMedia?fileName=joy-and-bliss.jpg"
+					alt="Cows and Dolphins :)"
+				/>
+			</a>
+			<a
+				class="image-container"
+				href="http://localhost:3000/getMedia?fileName=Patrick_in_stop-motion.webp"
+			>
+				<img
+					src="http://localhost:3000/getMedia?fileName=Patrick_in_stop-motion.webp"
+					alt="Patrick Star"
+				/>
+			</a>
 		</div>
 	</body>
 </html>
