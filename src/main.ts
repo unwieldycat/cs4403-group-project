@@ -2,9 +2,14 @@ import express from "express";
 import fs from "node:fs/promises";
 import path from "node:path";
 import mime from "mime-types";
+import multer from "multer";
 
 const app = express();
 const port = 3000;
+
+const upload = multer({
+	dest: "files/media/",
+});
 
 app.get("/", (req, res) => {
 	res.sendFile(path.join(import.meta.dirname, "../files/pages/home.html"));
@@ -39,6 +44,17 @@ app.get("/getMedia", async (req, res) => {
 	res.send(fileData);
 });
 
-app.listen(port, () => {
+app.post("/uploadMedia", upload.single("file"), async (req, res) => {
+	if (!req.file) return res.sendStatus(400);
+
+	res.sendStatus(200)
+});
+
+app.listen(port, (error) => {
+	if (error) {
+		console.error(error);
+		process.exit();
+	}
+
 	console.log(`Listening on http://localhost:${port}/`);
 });
