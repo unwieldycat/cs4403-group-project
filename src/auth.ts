@@ -1,31 +1,7 @@
 import { Router, type RequestHandler } from "express"
-import session from "express-session"
 import path from "node:path"
 
 const router: Router = Router();
-
-declare module "express-session" {
-  interface SessionData {
-    isAdmin?: boolean; 
-  }
-}
-
-// middleware
-export const authSession = session({
-  secret: "bad-secret",
-  resave: false,
-  saveUninitialized: false
-});
-
-// admin only middleware 
-export const requireAdmin: RequestHandler = (req, res, next) => {
-  if (!req.session.isAdmin) {
-    res.status(401).send("Unauthorized")
-    return; 
-  }
-
-  next();
-}
 
 router.get("/login", (req, res) => {
   res.sendFile(
@@ -61,19 +37,8 @@ router.post("/login", (req, res) => {
 		});
 	}
 
-	return res.status(200).json({
-		message: "Authentication successful",
-	});
+	return res.redirect("/")
 });
 
-router.post("/logout", (req, res) => {
-  req.session.destroy(() => {
-    res.redirect("/");
-  })
-})
-
-router.get("/status", (req, res) => {
-  res.json({ isAdmin: req.session.isAdmin === true }); 
-})
 
 export default router;
