@@ -20,7 +20,8 @@ const upload = multer({
 	}),
 });
 
-app.use(express.urlencoded({ extended: false })); 
+app.use(express.urlencoded({ extended: false }));
+app.use(authSession);
 
 app.use("/auth", authRouter);
 
@@ -60,7 +61,7 @@ app.get("/getMedia", async (req, res) => {
 app.post("/uploadMedia", upload.single("file"), async (req, res) => {
 	if (!req.file) return res.sendStatus(400);
 
-	res.sendStatus(200);
+	res.redirect("/");
 });
 
 app.listen(port, (error) => {
