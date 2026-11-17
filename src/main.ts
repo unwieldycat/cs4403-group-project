@@ -3,8 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import mime from "mime-types";
 import multer, { diskStorage } from "multer";
-import authRouter from "./auth.ts";
 import "dotenv/config";
+import authRouter, { authSession } from "./auth.ts";
 
 const app = express();
 const port = 3000;
@@ -19,6 +19,10 @@ const upload = multer({
 		},
 	}),
 });
+
+app.use(express.urlencoded({ extended: false })); 
+app.use(authSession);
+
 app.use("/auth", authRouter);
 
 app.get("/", (req, res) => {
