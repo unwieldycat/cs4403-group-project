@@ -2,16 +2,23 @@ import express from "express";
 import fs from "node:fs/promises";
 import path from "node:path";
 import mime from "mime-types";
-import multer from "multer";
-import authRouter from "./auth.ts"; 
+import multer, { diskStorage } from "multer";
+import authRouter from "./auth.ts";
 
 const app = express();
 const port = 3000;
 
 const upload = multer({
-	dest: "files/media/",
+	storage: diskStorage({
+		destination(_req, _file, callback) {
+			callback(null, "files/media/");
+		},
+		filename(_req, file, callback) {
+			callback(null, file.originalname);
+		},
+	}),
 });
-app.use("/auth", authRouter); 
+app.use("/auth", authRouter);
 
 app.get("/", (req, res) => {
 	res.sendFile(path.join(import.meta.dirname, "../files/pages/home.html"));
@@ -49,7 +56,7 @@ app.get("/getMedia", async (req, res) => {
 app.post("/uploadMedia", upload.single("file"), async (req, res) => {
 	if (!req.file) return res.sendStatus(400);
 
-	res.sendStatus(200)
+	res.sendStatus(200);
 });
 
 app.listen(port, (error) => {
