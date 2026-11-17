@@ -4,6 +4,7 @@ import path from "node:path";
 import mime from "mime-types";
 import multer, { diskStorage } from "multer";
 import authRouter from "./auth.ts";
+import "dotenv/config";
 
 const app = express();
 const port = 3000;
