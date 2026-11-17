@@ -120,13 +120,6 @@
 			[hidden] {
 			    display: none !important;
 			}
-
-			.admin-panel {
-				border: 1px solid white;
-				padding: 16px;
-				width: fit-content;
-				margin: auto;
-			}
 		</style>
 		<script>
 			(async () => {
@@ -165,25 +158,21 @@
 		    <a id="login-button" href="/auth/login">Login</a>
 			<div id="admin-controls" hidden>
 			    <p>Logged in as admin</p>
-				<!-- Upload functionality goes here -->
+
+				<form
+					id="uploadForm"
+					action="/uploadMedia"
+					method="post"
+					enctype="multipart/form-data"
+				>
+					<input type="file" name="file" required />
+					<input class="button" type="submit" value="Upload" />
+				</form>
 
 				<form action="/auth/logout" method="POST">
 				    <button type="submit">Logout</button>
 				</form>
 			</div>
-
-		<div class="admin-panel">
-			<h2>Admin panel</h2>
-			<form
-				id="uploadForm"
-				action="/uploadMedia"
-				method="post"
-				enctype="multipart/form-data"
-			>
-				<input type="file" name="file" required />
-				<input class="button" type="submit" value="Upload" />
-			</form>
-		</div>
 
 		<div id="images-container" class="images-container"></div>
 	</body>
