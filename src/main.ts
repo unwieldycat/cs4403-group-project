@@ -5,8 +5,11 @@ import mime from "mime-types";
 import multer, { diskStorage } from "multer";
 import "dotenv/config";
 import authRouter from "./auth.ts";
+import {requireAdmin} from "./auth.ts";
+import cookieParser from "cookie-parser"
 
 const app = express();
+app.use(cookieParser());
 const port = 3000;
 
 const upload = multer({
@@ -21,7 +24,6 @@ const upload = multer({
 });
 
 app.use(express.urlencoded({ extended: false }));
-app.use(authSession);
 
 app.use("/auth", authRouter);
 
@@ -58,7 +60,7 @@ app.get("/getMedia", async (req, res) => {
 	res.send(fileData);
 });
 
-app.post("/uploadMedia", upload.single("file"), async (req, res) => {
+app.post("/uploadMedia", requireAdmin, upload.single("file"), async (req, res) => {
 	if (!req.file) return res.sendStatus(400);
 
 	res.redirect("/");
