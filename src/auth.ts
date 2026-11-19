@@ -5,6 +5,31 @@ import 'dotenv/config'
 
 const router: Router = Router();
 
+export const requireAdmin: RequestHandler = (req, res, next) => {
+	// make sure there is a JWT token
+	if (! req.cookies.JWT){
+		console.log("CHECKING ADMIN ACCESS: no cookie")
+		return res.redirect("/auth/login")
+	}
+
+	// get JWT Secret
+	let jwtSecret = process.env.JWT_SECRET;
+	if (!jwtSecret) {
+		console.warn("CHECKING ADMIN ACCESS: JWT secret is not configured")
+		return res.sendStatus(500);
+	}
+
+	// make sure JWT hasn't been tampered with
+	try{
+		jwt.verify(req.cookies.JWT, jwtSecret)
+		console.log(`CHECKING ADMIN ACCESS: Success!`);
+		next();
+	} catch (err) {
+		console.warn(`CHECKING ADMIN ACCESS: JWT Verification failed (Potential cookie tampering!)`);
+		return res.sendStatus(401);
+	}
+};
+
 router.get("/login", (req, res) => {
   res.sendFile(
     path.join(import.meta.dirname, "../files/pages/login.html")
@@ -58,29 +83,11 @@ router.post("/login", (req, res) => {
 	return res.redirect("/");
 });
 
-export const requireAdmin: RequestHandler = (req, res, next) => {
-	// make sure there is a JWT token
-	if (! req.cookies.JWT){
-		console.log("CHECKING ADMIN ACCESS: no cookie")
-		return res.redirect("/auth/login")
-	}
+router.get("/status", requireAdmin, (req, res) => {
+	return res.status(200).json({
+		isAdmin: true
+	});
+});
 
-	// get JWT Secret
-	let jwtSecret = process.env.JWT_SECRET;
-	if (!jwtSecret) {
-		console.warn("CHECKING ADMIN ACCESS: JWT secret is not configured")
-		return res.sendStatus(500);
-	}
-
-	// make sure JWT hasn't been tampered with
-	try{
-		jwt.verify(req.cookies.JWT, jwtSecret)
-		console.log(`CHECKING ADMIN ACCESS: Success!`);
-		next();
-	} catch (err) {
-		console.warn(`CHECKING ADMIN ACCESS: JWT Verification failed (Potential cookie tampering!)`);
-		return res.sendStatus(401);
-	}
-};
 
 export default router;
