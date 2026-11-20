@@ -124,6 +124,14 @@ router.post("/login", (req, res) => {
 	return res.redirect("/");
 });
 
+router.post("/logout", (req, res) => {
+	res.cookie('JWT', '', {
+		maxAge:	0
+	});
+
+	return res.redirect("/");
+});
+
 router.get("/status", requireAdmin, (req, res) => {
 	return res.status(200).json({
 		isAdmin: true
