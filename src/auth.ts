@@ -122,9 +122,33 @@ router.post("/logout", (req, res) => {
 });
 
 router.get("/status", requireAdmin, (req, res) => {
-	return res.status(200).json({
-		isAdmin: true,
-	});
+	if (!req.cookies.JWT) {
+		console.log("CHECKING ADMIN ACCESS: no cookie");
+		return res.json({ authed: false, admin: false });
+	}
+
+	let jwtSecret = process.env.JWT_SECRET;
+	if (!jwtSecret) {
+		console.warn("CHECKING ADMIN ACCESS: JWT secret is not configured");
+		return res.sendStatus(500);
+	}
+
+	let JWT_payload;
+	try {
+		JWT_payload = jwt.verify(req.cookies.JWT, jwtSecret) as SessionPayload;
+	} catch (err) {
+		return res.json({ authed: false, admin: false });
+	}
+
+	// check if JWT admin property is true
+	if (JWT_payload.admin) {
+		return res.json({ authed: true, admin: true });
+	} else {
+		console.warn(
+			`CHECKING ADMIN ACCESS: Regular user trying to access admin page`,
+		);
+		return res.json({ authed: true, admin: false });
+	}
 });
 
 export default router;

@@ -144,11 +144,14 @@
 			})();
 
 			(async () => {
-			  const response = await fetch("/auth/status");
-			  const { isAdmin } = await response.json();
+				const response = await fetch("/auth/status");
+				const { authed, admin } = await response.json();
 
-			  document.querySelector("#login-button").hidden = isAdmin;
-			  document.querySelector("#admin-controls").hidden = !isAdmin;
+				console.log(authed, admin)
+
+				document.querySelector("#login-button").hidden = authed;
+				document.querySelector("#user-controls").hidden = !authed || admin;
+				document.querySelector("#admin-controls").hidden = !admin;
 			})();
 		</script>
 	</head>
@@ -157,7 +160,7 @@
 		<div id="auth-controls">
 		    <a id="login-button" href="/auth/login">Login</a>
 			<div id="admin-controls" hidden>
-			    <p>Logged in as admin</p>
+			    <p>Hello admin</p>
 
 				<form
 					id="uploadForm"
@@ -168,6 +171,13 @@
 					<input type="file" name="file" required />
 					<input class="button" type="submit" value="Upload" />
 				</form>
+
+				<form action="/auth/logout" method="POST">
+				    <button type="submit">Logout</button>
+				</form>
+			</div>
+			<div id="user-controls" hidden>
+				<p>Hello user</p>
 
 				<form action="/auth/logout" method="POST">
 				    <button type="submit">Logout</button>
