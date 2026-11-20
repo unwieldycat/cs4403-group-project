@@ -1,23 +1,66 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Admin Login</title>
-</head>
-<body>
-    <h1>Admin Login</h1>
+	<head>
+		<meta charset="UTF-8" />
+		<title>Admin Login</title>
+		<style>
+			body {
+				line-height: 1.5;
+				font-family: "Times New Roman", Times, serif;
+				background-color: black;
+				color: white;
+				text-align: center;
+			}
 
-    <form action="/auth/login" method="POST">
-        <label>Username:</label>
-        <input type="text" name="username" required>
+			#loginForm {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				align-content: center;
+				gap: 16px;
+				margin-bottom: 32px;
+			}
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
+			#loginForm div {
+				display: flex;
+				flex-direction: column;
+				align-items: start;
+				gap: 4px;
+			}
 
-        <button type="submit">Login</button>
-    </form>
+			.button {
+				background-color: black;
+				color: white;
+				border: 1px solid white;
+				padding: 8px;
+				transition: background-color 0.1s ease-in-out;
+				transition: color 0.1s ease-in-out;
+				cursor: pointer;
+			}
 
-    <a href="/">Back to Home</a>
-</body>
+			.button:hover {
+				background-color: white;
+				color: black;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Admin Login</h1>
+
+		<form id="loginForm" action="/auth/login" method="POST">
+			<div>
+				<label>Username:</label>
+				<input type="text" name="username" required />
+			</div>
+
+			<div>
+				<label>Password:</label>
+				<input type="password" name="password" required />
+			</div>
+
+			<button class="button" type="submit">Login</button>
+			<a class="button" href="/">Back to Home</a>
+		</form>
+	</body>
 </html>
