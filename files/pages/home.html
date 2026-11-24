@@ -29,6 +29,8 @@
 				transition: background-color 0.1s ease-in-out;
 				transition: color 0.1s ease-in-out;
 				cursor: pointer;
+				font-family: "Times New Roman", Times, serif;
+				font-size: 1rem;
 			}
 
 			.button:hover {
@@ -147,8 +149,6 @@
 				const response = await fetch("/auth/status");
 				const { authed, admin } = await response.json();
 
-				console.log(authed, admin)
-
 				document.querySelector("#login-button").hidden = authed;
 				document.querySelector("#user-controls").hidden = !authed || admin;
 				document.querySelector("#admin-controls").hidden = !admin;
@@ -173,14 +173,14 @@
 				</form>
 
 				<form action="/auth/logout" method="POST">
-				    <button type="submit">Logout</button>
+				    <button type="submit" class="button">Logout</button>
 				</form>
 			</div>
 			<div id="user-controls" hidden>
 				<p>Hello user</p>
 
 				<form action="/auth/logout" method="POST">
-				    <button type="submit">Logout</button>
+				    <button type="submit" class="button">Logout</button>
 				</form>
 			</div>
 

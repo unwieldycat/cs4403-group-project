@@ -121,7 +121,7 @@ router.post("/logout", (req, res) => {
 	return res.redirect("/");
 });
 
-router.get("/status", requireAdmin, (req, res) => {
+router.get("/status", (req, res) => {
 	if (!req.cookies.JWT) {
 		console.log("CHECKING ADMIN ACCESS: no cookie");
 		return res.json({ authed: false, admin: false });
