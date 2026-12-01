@@ -43,21 +43,30 @@ app.get("/getMedia", async (req, res) => {
 	if (!fileName || typeof fileName != "string") {
 		res.send("You need to specify a valid fileName");
 		return;
-	}
+  }
 
-	const pathToFile = path.join("files/media", fileName);
-	const fileData = await fs.readFile(pathToFile);
-	const mimeType = mime.lookup(pathToFile);
+  const mediaDir = path.resolve(
+    import.meta.dirname, "../files/media"
+  );
 
-	console.log("sending: ", pathToFile, " ", mimeType);
+  const pathToFile = path.resolve(mediaDir, fileName); 
 
-	if (mimeType) {
-		res.setHeader("Content-Type", mimeType);
-	} else {
-		res.setHeader("Content-Type", "text/plain");
-	}
+  // Ensure the resolved path stays inside the media directory
+  if (!pathToFile.startsWith(mediaDir + path.sep)) {
+    res.status(403).send("Path traversal blocked");
+  }
 
-	res.send(fileData);
+  try {
+    const fileData = await fs.readFile(pathToFile); 
+    const mimeType = mime.lookup(pathToFile); 
+
+    console.log("sending: ", pathToFile, " ", mimeType);
+
+    res.setHeader("Content-Type", mimeType || "text/plain");
+    res.send(fileData);
+  } catch {
+    res.sendStatus(404); 
+  }
 });
 
 app.post("/uploadMedia", setLoggedInUser, requireAdmin, upload.single("file"), async (req, res) => {
