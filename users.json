@@ -1,12 +1,16 @@
 [
-	{
-		"user": "admin",
-		"password": "adminpassword",
-		"admin": true
-	},
-	{
-		"user": "john",
-		"password": "pork",
-		"admin": false
-	}
+    {
+        "session_id": 1024,
+        "user": "admin",
+        "password": "adminpassword",
+        "admin": true,
+        "active": false
+    },
+    {
+        "session_id": 42,
+        "user": "john",
+        "password": "pork",
+        "admin": false,
+        "active": false
+    }
 ]
