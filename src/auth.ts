@@ -27,8 +27,6 @@ res.locals.users_json : string - JSON parse of users.json file
 res.locals.user_index : number - index of user associated with session_id, -1 if user doesn't exist
 */
 export const setLoggedInUser: RequestHandler = (req, res, next) => {
-	res.locals.user_exists = true;
-
 	// no JWT cookie = already logged out = set user as non existent
 	if (!req.cookies.JWT) {
 		console.log("CHECKING LOGGED IN USER: no cookie");
@@ -57,12 +55,13 @@ export const setLoggedInUser: RequestHandler = (req, res, next) => {
 	res.locals.user_index = -1;
 
 	// check each user to find one with associated session_id
-	if (res.locals.user_exists && JWT_payload) {
+	if (JWT_payload) {
 		for (let i = 0; i < res.locals.users_json.length; i++) {
 			let user = res.locals.users_json[i];
 			if (JWT_payload.session_id === user.session_id && user.active) {
 				// user is found, save index of user
 				res.locals.user_index = i;
+				res.locals.user_exists = true;
 			}
 		}
 	}
